@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold: #d4a017;
+    --gold-dim: rgba(212,160,23,0.12);
+    --gold-border: rgba(212,160,23,0.25);
+    --ink-950: #120e0a;
+    --cream: #faf8f3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ink-950 text-ink-100 font-body;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #120e0a; }
+  ::-webkit-scrollbar-thumb { background: #d4a017; border-radius: 10px; }
+  ::selection { background: rgba(212,160,23,0.3); color: #faf8f3; }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-gold {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5
+           bg-gold-500 hover:bg-gold-400
+           text-ink-950 font-headline font-semibold text-sm tracking-wide
+           rounded-none transition-all duration-300
+           hover:shadow-[0_8px_32px_rgba(212,160,23,0.4)]
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5
+           border border-ink-700 hover:border-gold-500
+           text-ink-300 hover:text-gold-400 font-headline font-medium text-sm tracking-wide
+           rounded-none transition-all duration-300 bg-transparent;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-ink-400 hover:text-gold-400
+           font-headline text-sm tracking-wide transition-colors duration-200;
+  }
+
+  /* Cards */
+  .card-vehicle {
+    @apply bg-ink-900 border border-ink-800/60
+           transition-all duration-500
+           hover:border-gold-700/50 hover:shadow-[0_16px_48px_rgba(0,0,0,0.6)];
+  }
+
+  /* Form */
+  .input-field {
+    @apply w-full px-4 py-3 bg-ink-900 border border-ink-700
+           text-ink-100 placeholder-ink-600 font-body text-sm
+           focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500/20
+           transition-all duration-200 rounded-none;
+  }
+
+  /* Labels */
+  .eyebrow {
+    @apply font-mono text-gold-500 text-xs uppercase tracking-[0.25em];
+  }
+
+  .badge-status {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono uppercase tracking-wider;
+  }
+
+  /* Dividers */
+  .gold-line {
+    @apply block h-px bg-gradient-to-r from-gold-500 to-transparent;
+  }
+
+  /* Glass surface */
+  .glass-dark {
+    @apply bg-ink-950/80 backdrop-blur-xl border-b border-ink-800/60;
+  }
+
+  /* Noise grain overlay */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-700 { animation-delay: 700ms; }
+  .delay-900 { animation-delay: 900ms; }
+
+  .writing-vertical { writing-mode: vertical-rl; text-orientation: mixed; }
+
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  }
+  .clip-diagonal-rev {
+    clip-path: polygon(0 0, 100% 8%, 100% 100%, 0 100%);
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, #f5d87a 0%, #d4a017 50%, #8a6309 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
